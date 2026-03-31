@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESAB PDF to Excel</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- PDF.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <!-- SheetJS -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>ESAB Order Confirmation Parser</h1>
+    <p class="subtitle">
+      Upload an ESAB Order Confirmation PDF and extract item data into an Excel table.
+    </p>
+
+    <div class="card">
+      <label for="pdfFile" class="file-label">Choose PDF File</label>
+      <input type="file" id="pdfFile" accept="application/pdf" />
+
+      <div class="button-group">
+        <button id="processBtn">Process PDF</button>
+        <button id="exportBtn">Export to Excel</button>
+        <button id="addRowBtn">Add Row</button>
+        <button id="clearBtn">Clear Table</button>
+      </div>
+
+      <p id="status">No file selected.</p>
+    </div>
+
+    <div class="card">
+      <h2>Extracted Items</h2>
+      <div class="table-wrapper">
+        <table id="outputTable">
+          <thead>
+            <tr>
+              <th>Item No</th>
+              <th>Material</th>
+              <th>Description</th>
+              <th>Quantity</th>
+              <th>Unit</th>
+              <th>Unit Price</th>
+              <th>Total Price</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
